@@ -115,6 +115,35 @@ def test_prefilled_xbox_targets_generate_analog_outputs():
     assert XboxInputSurface._output_steps("right_stick_left")[0] == {"type": "right_stick", "x": -1, "y": 0}
 
 
+def test_buttons_held_throughout_ignores_early_release():
+    held = XboxInputSurface._buttons_held_throughout([
+        SensorSample(hand=Hand.RIGHT, timestamp_ns=1, buttons=frozenset({"a"})),
+        SensorSample(hand=Hand.RIGHT, timestamp_ns=2, buttons=frozenset({"a"})),
+        SensorSample(hand=Hand.RIGHT, timestamp_ns=3, buttons=frozenset()),
+    ])
+    assert held == {}
+    held = XboxInputSurface._buttons_held_throughout([
+        SensorSample(hand=Hand.RIGHT, timestamp_ns=1, buttons=frozenset({"a"})),
+        SensorSample(hand=Hand.RIGHT, timestamp_ns=2, buttons=frozenset({"a", "b"})),
+        SensorSample(hand=Hand.RIGHT, timestamp_ns=3, buttons=frozenset({"a"})),
+    ])
+    assert held == {"right": {"a"}}
+
+
+def test_recorded_button_plus_motion_requires_button_held_through_the_swing():
+    gesture = StagedGesture({"id": "shot", "type": "staged", "stages": [
+        {"name": "press x", "conditions": [{"controller": "right", "button_pressed": "x"}]},
+        {"name": "recorded motion", "timeout_ms": 2000, "conditions": [
+            {"controller": "right", "field": "gyro_dps", "axis": "y", "min": 150, "buttons_held": ["x"]}]},
+    ]})
+    assert gesture.update({Hand.RIGHT: SensorSample(hand=Hand.RIGHT, timestamp_ns=1)}) is None
+    prepared = gesture.update({Hand.RIGHT: SensorSample(hand=Hand.RIGHT, timestamp_ns=2, buttons=frozenset({"x"}))})
+    assert prepared.phase == GesturePhase.PREPARED
+    # Button released before the swing: a later swing must not fire the action.
+    miss = gesture.update({Hand.RIGHT: SensorSample(hand=Hand.RIGHT, timestamp_ns=3, gyro_dps=Vector3(0, 200, 0))})
+    assert miss is None or miss.phase == GesturePhase.NEAR_MISS
+
+
 def test_recorded_button_sequence_matches_press_edges_in_order():
     gesture = StagedGesture({"id": "buttons", "stages": [
         {"conditions": [{"controller": "left", "button_pressed": "a"}]},

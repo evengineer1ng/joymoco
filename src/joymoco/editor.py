@@ -377,7 +377,15 @@ class XboxInputSurface(ttk.Frame):
                 present = sorted({sample.hand.value for sample in samples if sample.connected})
                 controller = "both" if {"left", "right"}.issubset(present) else present[0] if present else ""
                 conditions, _ = MotionRecorderDialog._analyze(samples, controller)
-                stages.append({"name": "recorded motion", "conditions": conditions})
+                # A button pressed earlier in the recording must still be held during the swing itself,
+                # or a stray later swing (button long released) would fire the action.
+                held_throughout = self._buttons_held_throughout(samples)
+                for condition in conditions:
+                    held = held_throughout.get(condition.get("controller"))
+                    if held: condition["buttons_held"] = sorted(held)
+                motion_stage = {"name": "recorded motion", "conditions": conditions}
+                if stages: motion_stage["timeout_ms"] = max(400, round((active_duration_ms or 1500) * 2))
+                stages.append(motion_stage)
             if not stages: raise ValueError("no buttons or motion were captured before the stop taps")
             stamp = int(time() * 1000); macro_id = f"xbox-{target}-output"; gesture_id = f"xbox-{target}-recording-{stamp}"
             present = sorted({sample.hand.value for sample in samples if sample.connected})
@@ -410,6 +418,15 @@ class XboxInputSurface(ttk.Frame):
                     stage["timeout_ms"] = max(150, round((sample.timestamp_ns - last_press_ns) / 1_000_000 * 1.75))
                 stages.append(stage); last_press_ns = sample.timestamp_ns
         return stages
+
+    @staticmethod
+    def _buttons_held_throughout(samples: list) -> dict[str, set[str]]:
+        held: dict[str, frozenset[str]] = {}
+        for sample in samples:
+            if not sample.connected: continue
+            key = sample.hand.value
+            held[key] = sample.buttons if key not in held else held[key] & sample.buttons
+        return {hand: buttons for hand, buttons in held.items() if buttons}
 
     @staticmethod
     def _trim_motion_deadspace(samples: list) -> tuple[list, int]:

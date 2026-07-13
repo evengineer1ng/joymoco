@@ -149,8 +149,7 @@ class DesktopUI:
             self.device_note.set("Two independent motion sources connected: LEFT and RIGHT.")
         elif present: self.device_note.set(f"One motion source connected: {present[0].value.upper()}.")
         else: self.device_note.set("No motion-capable controller detected.")
-        recent = list(self.diagnostics.events)[-20:]
-        last = recent[-1] if recent else None
+        last = self.diagnostics.events[-1] if self.diagnostics.events else None
         self.debug_summary.set(f"Latency {self.diagnostics.processing_latency_ms:5.2f} ms  |  Layers {', '.join(sorted(self.engine.layers))}  |  Last event: {last or 'none'}")
         self.root.after(33, self.pump)
 
