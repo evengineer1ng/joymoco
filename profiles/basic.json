@@ -1,0 +1,20 @@
+{
+  "profile_version": 1,
+  "name": "Basic Joy-Con gamepad",
+  "game": {"name": "Any XInput game", "executable": null},
+  "assignments": {"left": "auto", "right": "auto"},
+  "calibration": {"left": {}, "right": {}},
+  "filtering": {"alpha": 0.42},
+  "dead_zones": {"sticks": 0.12, "gyro_dps": 8.0},
+  "layers": [{"id": "default", "activation": "always"}],
+  "mappings": [
+    {"id": "left-stick", "source": {"type": "stick", "controller": "left"}, "output": {"control": "left_stick"}, "layer": "default", "enabled": true},
+    {"id": "right-stick", "source": {"type": "stick", "controller": "right"}, "output": {"control": "right_stick"}, "layer": "default", "enabled": true},
+    {"id": "right-a", "source": {"type": "button", "controller": "right", "button": "a"}, "output": {"button": "a"}, "layer": "default", "enabled": true}
+  ],
+  "gestures": [
+    {"id": "right-down-flick", "type": "threshold", "controller": "right", "source": "gyro_dps", "axis": "x", "threshold": -220, "hysteresis": 30, "cooldown_ms": 250, "macro": "tap-x"}
+  ],
+  "macros": [{"id": "tap-x", "steps": [{"type": "button_press", "button": "x"}, {"type": "button_release", "button": "x", "delay_ms": 100}]}],
+  "rumble": {"enabled": true, "scale": 0.7, "game_generated": true, "mapper_feedback": true}
+}

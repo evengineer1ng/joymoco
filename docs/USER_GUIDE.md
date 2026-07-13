@@ -1,0 +1,7 @@
+# Basic user guide
+
+Connect one or two raw Joy-Cons, or supply motion-capable DS4/DS5/Switch Pro streams. Launch JoyMoCo and assign each enumerated serial explicitly to Left or Right on Devices; assignments are saved with the profile. A single unassigned motion controller appears as `primary`. On Calibration, hold every connected controller still and run the two-second gyro/neutral capture, verify axes by moving each controller, and save. Quick recenter updates neutral orientation without re-estimating gyro bias. Use the Mapper surface while authoring motion conditions, combinations, Xbox outputs, and macros. Test output with Windows `joy.cpl` before launching a game. Profiles belong to users and are not built into the engine around any particular game.
+
+Each Xbox action can have multiple recorded variants. Select **Record variant** on an action, perform the left-hand, right-hand, two-hand, button, or combined motion, and name that recording. Use **Variants...** beside the action to rename, enable, delete, or assign a different recognition-rumble effect and left/right/both destination to every variant. Recognition feedback belongs to the variant that actually fired, not merely to the shared Xbox output.
+
+Enable **Use physical left stick as Xbox left stick** for direct left-stick passthrough. This is independent of action variants and motion recording. Right-stick recipes remain available for user-authored motions and sequences without imposing a game-specific policy.
