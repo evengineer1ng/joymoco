@@ -11,8 +11,8 @@ jump, point to aim, march in place to walk.
 
 ## What it can do today
 
-- **Gyro aim.** Hold a gate button (for example ZL) and the Joy-Con aims the right stick, so it works in any game
-  that takes a controller. You can also aim the **mouse cursor**, including with a different gate button at the same
+- **Gyro aim.** Hold the button of your choice (ZL by default, or always on) and the Joy-Con aims the right stick,
+  so it works in any game that takes a controller. You can also aim the **mouse cursor**, including with a different gate button at the same
   time, so the PC stays usable without putting the Joy-Cons down. Guided aim calibration included.
 - **Walking with your legs.** Put a Joy-Con in each pocket, hold a button, and march in place. The left stick
   moves with your pace; standing still stops you. Start, stop and speed work well. Direction from your body is
@@ -72,8 +72,10 @@ joymoco --virtual
 1. **Devices:** check that your controllers show up and are assigned to Left, Right, Left leg and Right leg.
 2. **Calibration:** set the controllers down still and run calibration.
 3. Load an example profile, or use **File → New profile**.
-4. Use the **Take Lab** guided sessions to record motions or calibrate aim and walk.
-5. Check the output in Windows `joy.cpl` before launching a game.
+4. For gyro aim, click **Add gyro aim** on the Mapper page if the profile has none, and pick your aim button under
+   **Hold**.
+5. Use the **Take Lab** guided sessions to record motions or calibrate aim and walk.
+6. Check the output in Windows `joy.cpl` before launching a game.
 
 The [user guide](docs/USER_GUIDE.md) covers aim, walk, motion training and the Take Lab in detail.
 

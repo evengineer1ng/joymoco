@@ -341,7 +341,8 @@ class TakeLabPage(ttk.Frame):
     def start_guided(self, module) -> None:
         if self.guided or self.calibration or self.recorder.state != "idle": return
         if module.MAPPING_TYPE and not self._mapping_for(module):
-            self.guide_text.set(f"This profile has no {module.MAPPING_TYPE} mapping to calibrate."); return
+            self.guide_text.set(f"This profile has no {module.MAPPING_TYPE} mapping to calibrate."
+                                + (" Add one with Add gyro aim on the Mapper's Gyro Aim bar." if module.MAPPING_TYPE == "gyro_aim" else "")); return
         settings = TakeSettings(controllers=tuple(module.CONTROLLERS), mode="timed", duration_s=module.TOTAL_S,
                                 countdown_s=0.0, pre_roll_s=0.0, post_roll_s=0.0)
         recorder = TakeRecorder(settings)

@@ -26,6 +26,9 @@ from .take_lab import TakeLabPage
 ROOT = Path(__file__).resolve().parents[2]
 MOUSE_OUTPUTS = {"mouse_desktop": "Desktop (cursor lands where you point)", "mouse_game": "PC game (relative moves)"}
 MOUSE_BUTTONS = tuple(f"{hand} {button}" for hand in ("right", "left") for button in ("L", "R", "SL", "SR", "ZL", "ZR", "CAPTURE", "HOME"))
+AIM_ALWAYS = "always (no button)"
+AIM_GATES = (AIM_ALWAYS,) + tuple(f"{hand} {button}" for hand in ("left", "right")
+                                  for button in ("ZL", "ZR", "L", "R", "SL", "SR", "CAPTURE", "HOME"))
 WALK_DIRECTIONS = {"legs": "my body (legs)", "latched": "latched forward (throttle only)",
                    "hand": "right hand Joy-Con"}
 
@@ -317,7 +320,13 @@ class DesktopUI:
                                                             "anti_deadzone_pitch", "full_stick_dps_pitch")}
         self.aim_status_var = tk.StringVar(value="")
         self.aim_probe_job = None
+        self.aim_add_button = ttk.Button(bar, text="Add gyro aim", command=self.aim_add)
         ttk.Checkbutton(bar, text="Gyro on", variable=self.aim_gyro_var, command=self.aim_changed).pack(side="left", padx=(8, 10), pady=4)
+        self.aim_first_widget = bar.winfo_children()[-1]
+        ttk.Label(bar, text="Hold").pack(side="left", padx=(0, 2))
+        self.aim_gate_var = tk.StringVar()
+        gate_box = ttk.Combobox(bar, textvariable=self.aim_gate_var, values=AIM_GATES, state="readonly", width=18)
+        gate_box.pack(side="left", padx=(0, 8)); gate_box.bind("<<ComboboxSelected>>", lambda _: self.aim_changed())
         ttk.Label(bar, text="Output").pack(side="left", padx=(0, 2))
         self.aim_output_var = tk.StringVar()
         output_box = ttk.Combobox(bar, textvariable=self.aim_output_var, values=tuple(self.AIM_OUTPUTS.values()),
@@ -454,6 +463,12 @@ class DesktopUI:
         source = mapping["source"] if mapping else {}
         from .gyro_aim import setting
         self.aim_gyro_var.set(bool(setting(source, "gyro_enabled")) if mapping else False)
+        gate = source.get("gate")
+        self.aim_gate_var.set("" if not mapping else AIM_ALWAYS if not gate
+                              else f"{gate.get('controller', 'left')} {str(gate.get('button', 'zl')).upper()}")
+        if mapping and self.aim_add_button.winfo_manager(): self.aim_add_button.pack_forget()
+        elif not mapping and not self.aim_add_button.winfo_manager():
+            self.aim_add_button.pack(side="left", padx=(8, 4), pady=4, before=self.aim_first_widget)
         self.aim_output_var.set(self.AIM_OUTPUTS.get(setting(source, "output"), self.AIM_OUTPUTS["stick"]) if mapping else "")
         from .gyro_aim import pitch_value
         for key, var in self.aim_fields.items():
@@ -462,11 +477,14 @@ class DesktopUI:
 
     def aim_changed(self) -> None:
         mapping = self._aim_mapping()
-        if not mapping: self.aim_status_var.set("no gyro_aim mapping in this profile"); return
+        if not mapping: self.aim_status_var.set("no gyro aim yet: click Add gyro aim"); return
         source = mapping["source"]
         source["gyro_enabled"] = self.aim_gyro_var.get()
         chosen = next((key for key, label in self.AIM_OUTPUTS.items() if label == self.aim_output_var.get()), None)
         if chosen: source["output"] = chosen
+        hand, _, button = self.aim_gate_var.get().partition(" ")
+        if self.aim_gate_var.get() == AIM_ALWAYS: source.pop("gate", None)
+        elif button: source["gate"] = {"controller": hand, "button": button.lower()}
         limits = {"sensitivity": (0.05, 20.0), "anti_deadzone": (0.0, 0.9), "full_stick_dps": (10.0, 2000.0),
                   "anti_deadzone_pitch": (0.0, 0.9), "full_stick_dps_pitch": (10.0, 2000.0)}
         for key, var in self.aim_fields.items():
@@ -474,6 +492,27 @@ class DesktopUI:
             except ValueError: pass
             var.set(f"{source.get(key):g}" if key in source else var.get())
         self._mark_dirty()
+
+    def aim_add(self) -> None:
+        """Give a profile gyro aim from the GUI: the right Joy-Con adds gyro to the right stick while left ZL is held
+        (change the button with Hold). It includes the physical stick, so a plain right-stick mapping is switched off."""
+        if self._aim_mapping(): return
+        mappings = self.profile.setdefault("mappings", [])
+        plain = [m for m in mappings if m.get("source", {}).get("type") == "stick"
+                 and m.get("output", {}).get("control") == "right_stick" and m.get("enabled", True)]
+        stick = {"controller": "right", "deadzone": 0.12}
+        if plain:
+            old = plain[0]["source"]
+            stick.update({k: old[k] for k in ("controller", "stick", "rotation") if k in old})
+            for m in plain: m["enabled"] = False
+        mappings.append({"id": "aim", "enabled": True, "layer": "default",
+            "comment": "Right stick always aims; the right Joy-Con's gyro adds fine aim while the Hold button is held. "
+                       "Run Take Lab → Guided aim calibration to fit it to how you point.",
+            "source": {"type": "gyro_aim", "controller": "right", "stick": stick,
+                       "gate": {"controller": "left", "button": "zl"}, "gyro_enabled": True, "output": "stick"},
+            "output": {"control": "right_stick"}})
+        self.refresh_aim_controls(); self.refresh_mouse_controls(); self._mark_dirty()
+        self.aim_status_var.set("added: hold left ZL to aim, then run Take Lab → Guided aim calibration")
 
     def _aim_toggled_in_hand(self, enabled: bool) -> None:
         self.ui_events.put(lambda: (self.aim_gyro_var.set(enabled), self._mark_dirty()))
@@ -525,7 +564,7 @@ class DesktopUI:
     def _aim_status(self) -> str:
         from .gyro_aim import setting
         mapping = self._aim_mapping()
-        if not mapping: return "no gyro_aim mapping in this profile"
+        if not mapping: return "no gyro aim yet: click Add gyro aim"
         if self.engine.aim_probe is not None:
             return f"PROBE: right stick x {self.engine.aim_probe[0]:+.2f}  y {self.engine.aim_probe[1]:+.2f}"
         state = self.engine.aim_states.get(mapping["id"])

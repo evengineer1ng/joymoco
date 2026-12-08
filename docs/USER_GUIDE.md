@@ -14,6 +14,12 @@ Aiming works like the bow in Breath of the Wild: hold the aim button (ZL in the 
 Joy-Con; the right stick still aims too, so use either or both. The **Gyro on** checkbox on the Mapper page (or holding
 the profile's toggle button, e.g. HOME for 0.8 s) turns the gyro part off while keeping the stick.
 
+**Choosing the aim button:** the Gyro Aim bar's **Hold** list picks which button turns the gyro on while held: any of
+ZL, ZR, L, R, SL, SR, Capture or Home on either Joy-Con. Choose **always (no button)** for gyro that's always on.
+A profile without gyro aim shows an **Add gyro aim** button. It starts with left ZL, and turns off the profile's plain
+right-stick mapping, because gyro aim already includes the stick. Then run the guided aim calibration below and
+**Save**.
+
 Calibrate once per profile with **Take Lab → Guided aim calibration**: about 45 seconds, nothing to press. A big
 prompt tells you each step and the right Joy-Con rumbles when the step changes: point at the screen center, slowly
 aim to the right edge and back, up to the top edge and back (three times), hold steady. JoyMoCo measures how *you*
