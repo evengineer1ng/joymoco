@@ -1,0 +1,1354 @@
+{
+  "profile_version": 1,
+  "name": "fc26",
+  "game": {
+    "name": "Any game",
+    "executable": null
+  },
+  "assignments": {
+    "left": "none",
+    "right": "none",
+    "left_leg": "80-d2-e5-e2-ae-77",
+    "right_leg": "80-d2-e5-df-92-d5",
+    "controller": "70-f0-88-c3-85-b2"
+  },
+  "calibration": {
+    "left": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "right": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "primary": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "left_leg": {
+      "gyro_bias": {
+        "x": 0.5316188831084908,
+        "y": -0.16079830335557924,
+        "z": 0.3874108755499602
+      },
+      "neutral_orientation": {
+        "x": -4.1146719008370845,
+        "y": -143.867784337619,
+        "z": -41.10080676805431
+      }
+    },
+    "right_leg": {
+      "gyro_bias": {
+        "x": 0.4842180194228322,
+        "y": 1.4699736110648198,
+        "z": -0.604907904333662
+      },
+      "neutral_orientation": {
+        "x": -4.162635443359145,
+        "y": 131.58341283437957,
+        "z": -807.7630947246597
+      }
+    },
+    "controller": {
+      "gyro_bias": {
+        "x": 3.593281817944607,
+        "y": 1.0179675038022002,
+        "z": -0.5563917877752232
+      },
+      "neutral_orientation": {
+        "x": 78.83880492097056,
+        "y": 0.7292401494040835,
+        "z": -111.17643169359832
+      }
+    }
+  },
+  "filtering": {
+    "alpha": 0.42
+  },
+  "dead_zones": {
+    "sticks": 0.12,
+    "gyro_dps": 8
+  },
+  "mappings": [
+    {
+      "id": "left-stick-passthrough",
+      "enabled": true,
+      "layer": "default",
+      "source": {
+        "type": "stick",
+        "controller": "left",
+        "rotation": "clockwise",
+        "deadzone": 0.1
+      },
+      "output": {
+        "control": "left_stick"
+      }
+    },
+    {
+      "id": "right_trigger-hustle-ramp",
+      "enabled": true,
+      "layer": "default",
+      "source": {
+        "type": "gyro_analog",
+        "controller": "right_leg",
+        "field": "gyro_dps",
+        "axis": "x",
+        "floor": 5.74,
+        "peak": 396.61,
+        "base": 0.5,
+        "max": 1.0,
+        "gate": {
+          "controller": "controller",
+          "field": "trigger_right",
+          "min": 0.2
+        }
+      },
+      "output": {
+        "control": "right_trigger"
+      }
+    }
+  ],
+  "gestures": [
+    {
+      "id": "a-power-shot-1784070436579",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-a-power-output",
+      "xbox_target": "a",
+      "variant_name": "Power shot 2",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "strong-thump",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "a"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 111.73,
+              "power_floor": 186.22,
+              "power_peak": 501.81
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "a"
+      }
+    },
+    {
+      "id": "a-power-shot-1784070482700",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-a-power-output",
+      "xbox_target": "a",
+      "variant_name": "Power shot",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "strong-thump",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "a"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 51.75,
+              "power_floor": 86.25,
+              "power_peak": 339.61
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ]
+    },
+    {
+      "id": "b-power-shot-1784070569511",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-b-power-output",
+      "xbox_target": "b",
+      "variant_name": "Power shot",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "confirm-double",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "b"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 206.37,
+              "power_floor": 343.95,
+              "power_peak": 497.4
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "b"
+      }
+    },
+    {
+      "id": "b-power-shot-1784070624895",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-b-power-output",
+      "xbox_target": "b",
+      "variant_name": "Power shot 2",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "confirm-double",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "b"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -137.19,
+              "power_floor": 228.64,
+              "power_peak": 336.04
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "b"
+      }
+    },
+    {
+      "id": "x-power-shot-1784070666673",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-x-power-output",
+      "xbox_target": "x",
+      "variant_name": "Power shot",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "heartbeat",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "x"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "y",
+              "min": 185.16,
+              "power_floor": 308.59,
+              "power_peak": 417.24
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "x"
+      }
+    },
+    {
+      "id": "x-power-shot-1784070699367",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-x-power-output",
+      "xbox_target": "x",
+      "variant_name": "Power shot 2",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "heartbeat",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "x"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "min": 98.58,
+              "power_floor": 164.31,
+              "power_peak": 468.98
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "x"
+      }
+    },
+    {
+      "id": "y-power-shot-1784070729531",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-y-power-output",
+      "xbox_target": "y",
+      "variant_name": "Power shot",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "y"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -79.68,
+              "power_floor": 132.8,
+              "power_peak": 329.8
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "y"
+      }
+    },
+    {
+      "id": "y-power-shot-1784070754272",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-y-power-output",
+      "xbox_target": "y",
+      "variant_name": "Power shot 2",
+      "capture_motion": true,
+      "power_shot": true,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "press",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "y"
+            }
+          ]
+        },
+        {
+          "name": "kick",
+          "conditions": [
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "min": 119.5,
+              "power_floor": 199.17,
+              "power_peak": 430.97
+            }
+          ],
+          "timeout_ms": 1200
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "y"
+      }
+    },
+    {
+      "id": "xbox-rb-recording-1784070841034",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-rb-output",
+      "xbox_target": "rb",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": true,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "press rb",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "rb"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -85.22
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "y",
+              "min": 228.5
+            }
+          ],
+          "timeout_ms": 4596
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "rb"
+      }
+    },
+    {
+      "id": "xbox-rb-recording-1784070896071",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-rb-output",
+      "xbox_target": "rb",
+      "variant_name": "Controller + Left Leg + Right Leg 2",
+      "capture_motion": true,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "press rb",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "rb"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -178.35
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -94.97
+            }
+          ],
+          "timeout_ms": 1784
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "rb"
+      }
+    },
+    {
+      "id": "xbox-lb-recording-1784070949020",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-lb-output",
+      "xbox_target": "lb",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "controller",
+      "stages": [
+        {
+          "name": "press lb",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "lb"
+            }
+          ]
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "lb"
+      }
+    },
+    {
+      "id": "xbox-back-recording-1784070970719",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-back-output",
+      "xbox_target": "back",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "none",
+      "feedback_side": "both",
+      "stages": [
+        {
+          "name": "press back",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "back"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-start-recording-1784070980642",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-start-output",
+      "xbox_target": "start",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "none",
+      "feedback_side": "both",
+      "stages": [
+        {
+          "name": "press start",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_trigger-recording-1784071147593",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_trigger-output",
+      "xbox_target": "right_trigger",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "warning-buzz",
+      "feedback_side": "controller",
+      "stages": [
+        {
+          "name": "press rs",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "rs"
+            }
+          ]
+        }
+      ],
+      "hold_until_release": {
+        "controller": "controller",
+        "button": "rs"
+      }
+    },
+    {
+      "id": "xbox-left_trigger-recording-1784071176165",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-left_trigger-output",
+      "xbox_target": "left_trigger",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "strong-thump",
+      "feedback_side": "controller",
+      "stages": [
+        {
+          "name": "press ls",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "ls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_up-recording-1784071228646",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-dpad_up-output",
+      "xbox_target": "dpad_up",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "controller",
+      "stages": [
+        {
+          "name": "press dpad_up",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "dpad_up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_left-recording-1784071266356",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-dpad_left-output",
+      "xbox_target": "dpad_left",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "controller",
+      "stages": [
+        {
+          "name": "press dpad_left",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "dpad_left"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_right-recording-1784071279396",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-dpad_right-output",
+      "xbox_target": "dpad_right",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "controller",
+      "stages": [
+        {
+          "name": "press dpad_right",
+          "conditions": [
+            {
+              "controller": "controller",
+              "button_pressed": "dpad_right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_down-recording-1784071330572",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-dpad_down-output",
+      "xbox_target": "dpad_down",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": false,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "controller",
+      "stages": [
+        {
+          "name": "press a",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "button_pressed": "a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_right-recording-1784071475327",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_right-output",
+      "xbox_target": "right_stick_right",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -148.43
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -220.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_up_left-recording-1784071509455",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_up_left-output",
+      "xbox_target": "right_stick_up_left",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": true,
+      "feedback_effect": "success-ramp",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -109.01
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -221.76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_left-recording-1784071574884",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_left-output",
+      "xbox_target": "right_stick_left",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": true,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -192.6
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -174.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_up_right-recording-1784071623364",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_up_right-output",
+      "xbox_target": "right_stick_up_right",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": true,
+      "feedback_effect": "success-ramp",
+      "feedback_side": "right_leg+controller",
+      "stages": [
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -232.1
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -191.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_down_left-recording-1784071639996",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_down_left-output",
+      "xbox_target": "right_stick_down_left",
+      "variant_name": "Controller + Left Leg + Right Leg",
+      "capture_motion": true,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -148.57
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 145.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_down_left-recording-1784071661035",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_down_left-output",
+      "xbox_target": "right_stick_down_left",
+      "variant_name": "Controller + Left Leg + Right Leg 2",
+      "capture_motion": true,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "left_leg+controller",
+      "stages": [
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -167.76
+            },
+            {
+              "controller": "right_leg",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -174.19
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "id": "xbox-a-power-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "a"
+        },
+        {
+          "type": "button_release",
+          "button": "a",
+          "power_delay_ms": {
+            "min": 90,
+            "max": 450
+          }
+        }
+      ]
+    },
+    {
+      "id": "xbox-b-power-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "b"
+        },
+        {
+          "type": "button_release",
+          "button": "b",
+          "power_delay_ms": {
+            "min": 90,
+            "max": 450
+          }
+        }
+      ]
+    },
+    {
+      "id": "xbox-x-power-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "x"
+        },
+        {
+          "type": "button_release",
+          "button": "x",
+          "power_delay_ms": {
+            "min": 90,
+            "max": 450
+          }
+        }
+      ]
+    },
+    {
+      "id": "xbox-y-power-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "y"
+        },
+        {
+          "type": "button_release",
+          "button": "y",
+          "power_delay_ms": {
+            "min": 90,
+            "max": 450
+          }
+        }
+      ]
+    },
+    {
+      "id": "xbox-rb-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "rb"
+        },
+        {
+          "type": "button_release",
+          "button": "rb",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-lb-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "lb"
+        },
+        {
+          "type": "button_release",
+          "button": "lb",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-back-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "back"
+        },
+        {
+          "type": "button_release",
+          "button": "back",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-start-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "start"
+        },
+        {
+          "type": "button_release",
+          "button": "start",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_trigger-output",
+      "steps": [
+        {
+          "type": "right_trigger",
+          "value": 1
+        },
+        {
+          "type": "right_trigger",
+          "value": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-left_trigger-output",
+      "steps": [
+        {
+          "type": "left_trigger",
+          "value": 1
+        },
+        {
+          "type": "left_trigger",
+          "value": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_up-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "dpad_up"
+        },
+        {
+          "type": "button_release",
+          "button": "dpad_up",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_left-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "dpad_left"
+        },
+        {
+          "type": "button_release",
+          "button": "dpad_left",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_right-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "dpad_right"
+        },
+        {
+          "type": "button_release",
+          "button": "dpad_right",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_down-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "dpad_down"
+        },
+        {
+          "type": "button_release",
+          "button": "dpad_down",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_right-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_up_left-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": -0.707,
+          "y": 0.707
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_left-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": -1,
+          "y": 0
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_up_right-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": 0.707,
+          "y": 0.707
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_down_left-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": -0.707,
+          "y": -0.707
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "default",
+      "activation": "always"
+    }
+  ],
+  "rumble": {
+    "enabled": true,
+    "scale": 0.7,
+    "game_generated": true,
+    "mapper_feedback": true
+  },
+  "rumble_effects": [
+    {
+      "id": "subtle-tick",
+      "intensity": 0.18,
+      "duration_ms": 25,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "soft-click",
+      "intensity": 0.28,
+      "duration_ms": 38,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "confirm-double",
+      "intensity": 0.38,
+      "duration_ms": 38,
+      "pulses": 2,
+      "gap_ms": 42,
+      "side": "both"
+    },
+    {
+      "id": "strong-thump",
+      "intensity": 0.78,
+      "duration_ms": 95,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "warning-buzz",
+      "intensity": 0.58,
+      "duration_ms": 55,
+      "pulses": 3,
+      "gap_ms": 35,
+      "side": "both"
+    },
+    {
+      "id": "heartbeat",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.48,
+          "duration_ms": 55,
+          "gap_ms": 65
+        },
+        {
+          "intensity": 0.72,
+          "duration_ms": 80
+        }
+      ]
+    },
+    {
+      "id": "success-ramp",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.22,
+          "duration_ms": 28,
+          "gap_ms": 30
+        },
+        {
+          "intensity": 0.42,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.68,
+          "duration_ms": 65
+        }
+      ]
+    },
+    {
+      "id": "ready-pulse",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.32,
+          "duration_ms": 45,
+          "gap_ms": 80
+        },
+        {
+          "intensity": 0.52,
+          "duration_ms": 65
+        }
+      ]
+    }
+  ]
+}

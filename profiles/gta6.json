@@ -1,0 +1,2114 @@
+{
+  "profile_version": 1,
+  "name": "GTA VI (Joy-Cons + rig)",
+  "game": {
+    "name": "Grand Theft Auto VI",
+    "executable": null,
+    "notes": "In-game: Settings > Control Scheme = Default; Gameplay > Combat targeting = Free Aim, low aim assist; Controller > response curve = Linear (required: gyro_aim assumes a linear stick). Joy-Cons via Switch2Connect (each a DS4), wheel/pedals/Xbox pad via rig (merged)."
+  },
+  "assignments": {
+    "left": "1.0",
+    "right": "auto",
+    "left_leg": "80-d2-e5-e2-ae-77",
+    "right_leg": "80-d2-e5-df-92-d5",
+    "controller": "none"
+  },
+  "rig": {
+    "enabled": true,
+    "axes": {
+      "left_x": [
+        {
+          "device": "joystick:Logitech G29 Driving Force Racing Wheel",
+          "axis": 0,
+          "min": -32768,
+          "center": 0,
+          "max": 32767,
+          "deadzone": 0.015,
+          "curve": 1.3,
+          "wheel_range_degrees": 900.0,
+          "max_angle_degrees": 75.0
+        },
+        {
+          "device": "gamepad:*",
+          "axis": 0,
+          "min": -32768,
+          "center": 0,
+          "max": 32767,
+          "deadzone": 0.08,
+          "curve": 1.0
+        }
+      ],
+      "left_y": {
+        "device": "gamepad:*",
+        "axis": 1,
+        "min": -32768,
+        "center": 0,
+        "max": 32767,
+        "deadzone": 0.08,
+        "curve": 1.0
+      },
+      "right_x": {
+        "device": "gamepad:*",
+        "axis": 2,
+        "min": -32768,
+        "center": 0,
+        "max": 32767,
+        "deadzone": 0.08,
+        "curve": 1.0
+      },
+      "right_y": {
+        "device": "gamepad:*",
+        "axis": 3,
+        "min": -32768,
+        "center": 0,
+        "max": 32767,
+        "deadzone": 0.08,
+        "curve": 1.0
+      },
+      "left_trigger": [
+        {
+          "device": "joystick:Thrustmaster Sim Pedals",
+          "axis": 2,
+          "released": -32768,
+          "pressed": 32767,
+          "deadzone": 0.02
+        },
+        {
+          "device": "gamepad:*",
+          "axis": 4,
+          "released": 0,
+          "pressed": 32767,
+          "deadzone": 0.03
+        }
+      ],
+      "right_trigger": [
+        {
+          "device": "joystick:Thrustmaster Sim Pedals",
+          "axis": 0,
+          "released": -32768,
+          "pressed": 32767,
+          "deadzone": 0.02
+        },
+        {
+          "device": "gamepad:*",
+          "axis": 5,
+          "released": 0,
+          "pressed": 32767,
+          "deadzone": 0.03
+        }
+      ]
+    },
+    "buttons": [
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 6,
+        "target": "dpad_right"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 9,
+        "target": "ls"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 10,
+        "target": "rs"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 8,
+        "target": "start"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 5,
+        "target": "dpad_up"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 3,
+        "target": "dpad_down"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 4,
+        "target": "dpad_left"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 2,
+        "target": "b"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 0,
+        "target": "x"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 1,
+        "target": "y"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 12,
+        "target": "a"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 7,
+        "target": "back"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 24,
+        "target": "rb"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 27,
+        "target": "lb"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 20,
+        "target": "home"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 11,
+        "target": "a"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 0,
+        "target": "a"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 1,
+        "target": "b"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 2,
+        "target": "x"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 3,
+        "target": "y"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 4,
+        "target": "lb"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 5,
+        "target": "rb"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 6,
+        "target": "back"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 7,
+        "target": "start"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 8,
+        "target": "home"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 9,
+        "target": "ls"
+      },
+      {
+        "device": "gamepad:*",
+        "button": 10,
+        "target": "rs"
+      }
+    ],
+    "ignored": {
+      "device": "joystick:Evenracing 1.0.0",
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "buttons": [
+        14,
+        16
+      ],
+      "reason": "Idle diagnostic: axes sat at -32768 and buttons 14/16 fired intermittently"
+    },
+    "hats": [
+      {
+        "device": "gamepad:*",
+        "hat": 0
+      }
+    ],
+    "note": "gamepad:* is any connected Xbox pad kept beside the rig: axes 0-5 = LX, LY, RX, RY, LT, RT; buttons 0-10 = a b x y lb rb back start home ls rs; hat 0 = D-pad. Shared Xbox axes (wheel + stick, pedals + triggers) resolve to the larger deflection. merge_with_joycons: Joy-Cons and the rig both drive the pad; larger deflection wins per axis, buttons OR.",
+    "merge_with_joycons": true
+  },
+  "calibration": {
+    "left": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "right": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "primary": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "left_leg": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "right_leg": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "controller": {
+      "gyro_bias": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "neutral_orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    }
+  },
+  "filtering": {
+    "alpha": 0.42
+  },
+  "dead_zones": {
+    "sticks": 0.02,
+    "gyro_dps": 8.0
+  },
+  "layers": [
+    {
+      "id": "default",
+      "activation": "always"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "left-stick-passthrough",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Move / steer. curve 1.6 = gentler small pushes (full speed still at the rim); lower toward 1.0 if walking feels sluggish",
+      "source": {
+        "type": "stick",
+        "controller": "left",
+        "stick": "right",
+        "deadzone": 0.12,
+        "rotation": "normal",
+        "curve": 1.6
+      },
+      "output": {
+        "control": "left_stick"
+      }
+    },
+    {
+      "id": "aim",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Right stick always looks/aims; right Joy-Con gyro adds fine aim only while ZL (aim) is held. Hold HOME 0.8 s to toggle gyro.",
+      "source": {
+        "type": "gyro_aim",
+        "controller": "right",
+        "stick": {
+          "controller": "right",
+          "stick": "right",
+          "deadzone": 0.12,
+          "rotation": "normal"
+        },
+        "stick_curve": 1.6,
+        "gate": {
+          "controller": "left",
+          "button": "zl"
+        },
+        "gyro_enabled": true,
+        "gyro_toggle": {
+          "controller": "right",
+          "button": "home",
+          "hold_ms": 800
+        },
+        "yaw": "world",
+        "invert_yaw": true,
+        "invert_pitch": false,
+        "sensitivity": 1.1,
+        "vertical_scale": 0.53,
+        "full_stick_dps": 180.0,
+        "anti_deadzone": 0.2,
+        "tighten_dps": 3.78,
+        "smooth_below_dps": 8.0,
+        "auto_bias": true,
+        "pitch": [
+          0.939,
+          -0.3408,
+          0.0461
+        ],
+        "aim_calibration": {
+          "take": "20261206-200429-aim-calibration.json",
+          "measured": {
+            "right_edge_deg": 24.5,
+            "top_edge_deg": 26.2,
+            "tremor_dps": 2.52,
+            "right_sweeps_deg": [
+              4.6,
+              32.2,
+              24.5
+            ],
+            "up_sweeps_deg": [
+              25.2,
+              31.0,
+              26.2
+            ]
+          }
+        },
+        "output": "stick"
+      },
+      "output": {
+        "control": "right_stick"
+      }
+    },
+    {
+      "id": "aim-mouse",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Dual aim: hold the right Joy-Con's SL rail (Switch2Connect sends it as left shoulder = \"l\") to point the Windows mouse (ZR = left click, R = right click, only while held). LT/ZL keeps aiming the game's right stick.",
+      "source": {
+        "type": "gyro_aim",
+        "controller": "right",
+        "gate": {
+          "controller": "right",
+          "button": "l"
+        },
+        "gyro_enabled": true,
+        "yaw": "world",
+        "invert_yaw": true,
+        "invert_pitch": false,
+        "sensitivity": 1.1,
+        "vertical_scale": 0.53,
+        "tighten_dps": 3.78,
+        "smooth_below_dps": 8.0,
+        "auto_bias": true,
+        "pitch": [
+          0.939,
+          -0.3408,
+          0.0461
+        ],
+        "output": "mouse_desktop",
+        "mouse": {
+          "clicks": {
+            "left": {
+              "controller": "right",
+              "button": "zr"
+            },
+            "right": {
+              "controller": "right",
+              "button": "r"
+            }
+          }
+        }
+      },
+      "output": {
+        "control": "right_stick"
+      }
+    },
+    {
+      "id": "left-zl-left_trigger",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Aim (hold) / brake-reverse; also the gyro gate",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "zl"
+      },
+      "output": {
+        "control": "left_trigger"
+      }
+    },
+    {
+      "id": "right-zr-right_trigger",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Shoot / accelerate",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "zr"
+      },
+      "output": {
+        "control": "right_trigger"
+      }
+    },
+    {
+      "id": "left-shoulder-lb",
+      "enabled": false,
+      "layer": "default",
+      "comment": "Holster (tap) / weapon wheel (hold) | OFF: this button is a motion gate now (record it in Joy-Con / Gestures)",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "shoulder"
+      },
+      "output": {
+        "button": "lb"
+      }
+    },
+    {
+      "id": "right-shoulder-rb",
+      "enabled": false,
+      "layer": "default",
+      "comment": "Cover (tap) / quick throw (hold while aiming) / drive-by | OFF: this button is a motion gate now (record it in Joy-Con / Gestures) (R1 only: \"r\", so the SL rail sent as L1 doesn't press RB)",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "r"
+      },
+      "output": {
+        "button": "rb"
+      }
+    },
+    {
+      "id": "right-b-a",
+      "enabled": false,
+      "layer": "default",
+      "comment": "Jump / climb; dodge in melee; handbrake | OFF: this button is a motion gate now (record it in Joy-Con / Gestures)",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "b"
+      },
+      "output": {
+        "button": "a"
+      }
+    },
+    {
+      "id": "right-a-b",
+      "enabled": false,
+      "layer": "default",
+      "comment": "Crouch (tap) / rest (hold); headlights | OFF: this button is a motion gate now (record it in Joy-Con / Gestures)",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "a"
+      },
+      "output": {
+        "button": "b"
+      }
+    },
+    {
+      "id": "right-y-x",
+      "enabled": false,
+      "layer": "default",
+      "comment": "Melee | OFF: this button is a motion gate now (record it in Joy-Con / Gestures)",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "y"
+      },
+      "output": {
+        "button": "x"
+      }
+    },
+    {
+      "id": "right-x-y",
+      "enabled": false,
+      "layer": "default",
+      "comment": "Interact / quick swap while aiming / exit vehicle | OFF: this button is a motion gate now (record it in Joy-Con / Gestures)",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "x"
+      },
+      "output": {
+        "button": "y"
+      }
+    },
+    {
+      "id": "left-rs-ls",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Run (tap); horn/nitrous in vehicle",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "rs"
+      },
+      "output": {
+        "button": "ls"
+      }
+    },
+    {
+      "id": "right-rs-rs",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Look behind (hold); zoom/throw path while aiming",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "rs"
+      },
+      "output": {
+        "button": "rs"
+      }
+    },
+    {
+      "id": "left-x-dpad_up",
+      "enabled": false,
+      "layer": "default",
+      "comment": "Phone / scope zoom in | OFF: this button is a motion gate now (record it in Joy-Con / Gestures)",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "x"
+      },
+      "output": {
+        "button": "dpad_up"
+      }
+    },
+    {
+      "id": "left-b-dpad_down",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Objective/minimap; scope zoom out",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "b"
+      },
+      "output": {
+        "button": "dpad_down"
+      }
+    },
+    {
+      "id": "left-y-dpad_left",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Radio; switch shoulder while aiming; indicate left",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "y"
+      },
+      "output": {
+        "button": "dpad_left"
+      }
+    },
+    {
+      "id": "left-a-dpad_right",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Detonate; partner menu (hold); indicate right",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "a"
+      },
+      "output": {
+        "button": "dpad_right"
+      }
+    },
+    {
+      "id": "left-plus-back",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Map",
+      "source": {
+        "type": "button",
+        "controller": "left",
+        "button": "plus"
+      },
+      "output": {
+        "button": "back"
+      }
+    },
+    {
+      "id": "right-plus-start",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Pause",
+      "source": {
+        "type": "button",
+        "controller": "right",
+        "button": "plus"
+      },
+      "output": {
+        "button": "start"
+      }
+    },
+    {
+      "id": "wheel",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Joy-Con steering wheel: hold your wheel button (found by Take Lab -> Guided wheel calibration) and turn both Joy-Cons like a wheel; let go and the left stick steers again. Inert until calibrated.",
+      "source": {
+        "type": "imu_wheel",
+        "deadzone_deg": 1.5,
+        "response_curve": 1.0,
+        "gravity_blend": 0.05,
+        "hands": {
+          "right": {
+            "axis": [
+              -0.7045,
+              -0.6725,
+              -0.2265
+            ],
+            "level": [
+              0.1664,
+              0.5614,
+              -0.8107
+            ],
+            "bias": [
+              0.15,
+              -0.55,
+              0.3
+            ]
+          },
+          "left": {
+            "axis": [
+              0.9224,
+              -0.2517,
+              -0.2931
+            ],
+            "level": [
+              -0.1851,
+              0.5769,
+              -0.7956
+            ],
+            "bias": [
+              0.05,
+              -0.25,
+              -0.45
+            ],
+            "scale": 1.436
+          }
+        },
+        "full_lock_deg": 42.7,
+        "gate": {
+          "controller": "left",
+          "button": "sl"
+        },
+        "wheel_calibration": {
+          "take": "20261206-204624-wheel-calibration.json",
+          "measured": {
+            "hands_correlation": 0.92,
+            "right": {
+              "right_lock_deg": 55.5,
+              "left_lock_deg": -39.3,
+              "on_axis": 0.804
+            },
+            "left": {
+              "right_lock_deg": 37.3,
+              "left_lock_deg": -28.7,
+              "on_axis": 0.626
+            }
+          }
+        }
+      },
+      "output": {
+        "control": "left_stick"
+      }
+    },
+    {
+      "id": "walk",
+      "enabled": true,
+      "layer": "default",
+      "comment": "Walk mode: hold the walk button; pocket Joy-Cons walk you around (direction = the way you've turned since pressing, push = pace). Adds to the plain left stick.",
+      "source": {
+        "type": "imu_walk",
+        "legs": {
+          "left_leg": {
+            "bias": [
+              0.7,
+              0.21,
+              0.49
+            ],
+            "sign": -1.0
+          },
+          "right_leg": {
+            "bias": [
+              0.55,
+              0.793,
+              -0.488
+            ],
+            "sign": -1.0
+          }
+        },
+        "floor_dps": 15.4,
+        "brisk_dps": 141.4,
+        "pace": 1.0,
+        "gate": {
+          "controller": "right",
+          "button": "zl"
+        },
+        "walk_calibration": {
+          "take": "20261207-175555-walk.json",
+          "measured": {
+            "left_leg": {
+              "floor": 11.9,
+              "walk": 73.2,
+              "brisk": 137.1,
+              "turn_deg": 111.3
+            },
+            "right_leg": {
+              "floor": 8.5,
+              "walk": 79.2,
+              "brisk": 145.7,
+              "turn_deg": 86.9
+            },
+            "turn_deg": 99.1,
+            "walk_dps": 76.2,
+            "brisk_dps": 141.4
+          }
+        },
+        "walk_straight_test": {
+          "take": "20261207-211517-walk-test.json",
+          "legs": {
+            "left_leg": {
+              "drift_deg_min": -19.8,
+              "step_noise_deg": 11.05,
+              "steps": 47,
+              "cadence_per_min": 67,
+              "end_deg": -18.2
+            },
+            "right_leg": {
+              "drift_deg_min": 159.6,
+              "step_noise_deg": 12.56,
+              "steps": 47,
+              "cadence_per_min": 67,
+              "end_deg": 42.5
+            }
+          },
+          "variants": {
+            "none": {
+              "label": "No helpers",
+              "rms_deg": 26.5,
+              "p95_deg": 47.1,
+              "drift_deg_min": 67.6,
+              "pushed_s": 35.6
+            },
+            "deadband": {
+              "label": "1 Straight band ±8° (+ pull back 2°/s)",
+              "rms_deg": 15.5,
+              "p95_deg": 32.9,
+              "drift_deg_min": 39.6,
+              "pushed_s": 35.6
+            },
+            "stride": {
+              "label": "2 Once per stride",
+              "rms_deg": 25.9,
+              "p95_deg": 45.1,
+              "drift_deg_min": 70.4,
+              "pushed_s": 35.6
+            },
+            "rezero": {
+              "label": "3 Re-zero when still 1 s",
+              "rms_deg": 22.4,
+              "p95_deg": 40.9,
+              "drift_deg_min": 59.0,
+              "pushed_s": 35.6
+            },
+            "combo": {
+              "label": "1 + 2 + 3",
+              "rms_deg": 11.1,
+              "p95_deg": 24.9,
+              "drift_deg_min": 30.4,
+              "pushed_s": 35.6
+            },
+            "hand": {
+              "label": "4 Direction from right hand",
+              "rms_deg": 16.8,
+              "p95_deg": 28.4,
+              "drift_deg_min": 32.3,
+              "pushed_s": 35.6
+            },
+            "latched": {
+              "label": "4 Throttle only (direction latched)",
+              "rms_deg": 0.0,
+              "p95_deg": 0.0,
+              "drift_deg_min": 0.0,
+              "pushed_s": 35.6
+            }
+          },
+          "best": "combo"
+        }
+      },
+      "output": {
+        "control": "left_stick"
+      }
+    }
+  ],
+  "gestures": [
+    {
+      "id": "xbox-x-recording-1796609164803",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-x-output",
+      "xbox_target": "x",
+      "variant_name": "Controller + Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "heartbeat",
+      "feedback_side": "right",
+      "stages": [
+        {
+          "name": "press y",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "y"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 143.73,
+              "buttons_held": [
+                "y"
+              ]
+            }
+          ],
+          "timeout_ms": 1008
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "y"
+      }
+    },
+    {
+      "id": "xbox-x-recording-1796609200568",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-x-output",
+      "xbox_target": "x",
+      "variant_name": "Controller + Left + Right 2",
+      "capture_motion": true,
+      "feedback_effect": "heartbeat",
+      "feedback_side": "left",
+      "stages": [
+        {
+          "name": "press y",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "y"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 134.38
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -15.25,
+              "buttons_held": [
+                "y"
+              ]
+            }
+          ],
+          "timeout_ms": 1192
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "y"
+      }
+    },
+    {
+      "id": "xbox-a-recording-1796609222578",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-a-output",
+      "xbox_target": "a",
+      "variant_name": "Controller + Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "left+right",
+      "stages": [
+        {
+          "name": "press b",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "b"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 63.46
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -83.14,
+              "buttons_held": [
+                "b"
+              ]
+            }
+          ],
+          "timeout_ms": 1402
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "b"
+      }
+    },
+    {
+      "id": "xbox-b-recording-1796609535075",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-b-output",
+      "xbox_target": "b",
+      "variant_name": "Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "left+right",
+      "stages": [
+        {
+          "name": "press a",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "a"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "z",
+              "min": 11.38
+            }
+          ],
+          "timeout_ms": 1172
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "a"
+      }
+    },
+    {
+      "id": "xbox-y-recording-1796609566960",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-y-output",
+      "xbox_target": "y",
+      "variant_name": "Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "strong-thump",
+      "feedback_side": "right",
+      "stages": [
+        {
+          "name": "press x",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "x"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 66.53,
+              "buttons_held": [
+                "x"
+              ]
+            }
+          ],
+          "timeout_ms": 1032
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "x"
+      }
+    },
+    {
+      "id": "xbox-y-recording-1796609585246",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-y-output",
+      "xbox_target": "y",
+      "variant_name": "Left + Right 2",
+      "capture_motion": true,
+      "feedback_effect": "strong-thump",
+      "feedback_side": "left",
+      "stages": [
+        {
+          "name": "press x",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "x"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 44.59
+            }
+          ],
+          "timeout_ms": 1486
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "x"
+      }
+    },
+    {
+      "id": "xbox-rb-recording-1796609617812",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-rb-output",
+      "xbox_target": "rb",
+      "variant_name": "Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "right",
+      "stages": [
+        {
+          "name": "press shoulder",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "shoulder"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 123.0
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 72.48,
+              "buttons_held": [
+                "shoulder"
+              ]
+            }
+          ],
+          "timeout_ms": 1216
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "shoulder"
+      }
+    },
+    {
+      "id": "xbox-rb-recording-1796609637182",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-rb-output",
+      "xbox_target": "rb",
+      "variant_name": "Left + Right 2",
+      "capture_motion": true,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "right",
+      "stages": [
+        {
+          "name": "press shoulder",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "shoulder"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "y",
+              "min": 584.51
+            }
+          ],
+          "timeout_ms": 7278
+        }
+      ],
+      "hold_until_release": {
+        "controller": "right",
+        "button": "shoulder"
+      }
+    },
+    {
+      "id": "xbox-lb-recording-1796609671788",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-lb-output",
+      "xbox_target": "lb",
+      "variant_name": "Left + Right",
+      "capture_motion": false,
+      "feedback_effect": "ready-pulse",
+      "feedback_side": "left",
+      "stages": [
+        {
+          "name": "press shoulder",
+          "conditions": [
+            {
+              "controller": "left",
+              "button_pressed": "shoulder"
+            }
+          ]
+        }
+      ],
+      "hold_until_release": {
+        "controller": "left",
+        "button": "shoulder"
+      }
+    },
+    {
+      "id": "xbox-dpad_up-recording-1796609689710",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-dpad_up-output",
+      "xbox_target": "dpad_up",
+      "variant_name": "Left + Right",
+      "capture_motion": false,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "both",
+      "stages": [
+        {
+          "name": "press x",
+          "conditions": [
+            {
+              "controller": "left",
+              "button_pressed": "x"
+            }
+          ]
+        }
+      ],
+      "hold_until_release": {
+        "controller": "left",
+        "button": "x"
+      }
+    }
+  ],
+  "macros": [
+    {
+      "id": "xbox-x-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "x"
+        },
+        {
+          "type": "button_release",
+          "button": "x",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-a-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "a"
+        },
+        {
+          "type": "button_release",
+          "button": "a",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-b-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "b"
+        },
+        {
+          "type": "button_release",
+          "button": "b",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-y-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "y"
+        },
+        {
+          "type": "button_release",
+          "button": "y",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-rb-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "rb"
+        },
+        {
+          "type": "button_release",
+          "button": "rb",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-lb-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "lb"
+        },
+        {
+          "type": "button_release",
+          "button": "lb",
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-dpad_up-output",
+      "steps": [
+        {
+          "type": "button_press",
+          "button": "dpad_up"
+        },
+        {
+          "type": "button_release",
+          "button": "dpad_up",
+          "delay_ms": 100
+        }
+      ]
+    }
+  ],
+  "rumble": {
+    "enabled": true,
+    "scale": 0.5,
+    "game_generated": true,
+    "mapper_feedback": false
+  },
+  "rumble_effects": [
+    {
+      "id": "subtle-tick",
+      "intensity": 0.18,
+      "duration_ms": 25,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "soft-click",
+      "intensity": 0.28,
+      "duration_ms": 38,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "confirm-double",
+      "intensity": 0.38,
+      "duration_ms": 38,
+      "pulses": 2,
+      "gap_ms": 42,
+      "side": "both"
+    },
+    {
+      "id": "strong-thump",
+      "intensity": 0.78,
+      "duration_ms": 95,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "warning-buzz",
+      "intensity": 0.58,
+      "duration_ms": 55,
+      "pulses": 3,
+      "gap_ms": 35,
+      "side": "both"
+    },
+    {
+      "id": "heartbeat",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.48,
+          "duration_ms": 55,
+          "gap_ms": 65
+        },
+        {
+          "intensity": 0.72,
+          "duration_ms": 80
+        }
+      ]
+    },
+    {
+      "id": "success-ramp",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.22,
+          "duration_ms": 28,
+          "gap_ms": 30
+        },
+        {
+          "intensity": 0.42,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.68,
+          "duration_ms": 65
+        }
+      ]
+    },
+    {
+      "id": "ready-pulse",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.32,
+          "duration_ms": 45,
+          "gap_ms": 80
+        },
+        {
+          "intensity": 0.52,
+          "duration_ms": 65
+        }
+      ]
+    },
+    {
+      "id": "whisper-tick",
+      "intensity": 0.08,
+      "duration_ms": 15,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "feather-touch",
+      "intensity": 0.12,
+      "duration_ms": 30,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "dry-click",
+      "intensity": 0.4,
+      "duration_ms": 18,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "crisp-click",
+      "intensity": 0.55,
+      "duration_ms": 25,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "button-detent",
+      "intensity": 0.32,
+      "duration_ms": 55,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "soft-double-click",
+      "intensity": 0.2,
+      "duration_ms": 25,
+      "pulses": 2,
+      "gap_ms": 65,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "tiny-triple",
+      "intensity": 0.16,
+      "duration_ms": 20,
+      "pulses": 3,
+      "gap_ms": 45,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "menu-step",
+      "intensity": 0.22,
+      "duration_ms": 20,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "selection-lock",
+      "intensity": 0.48,
+      "duration_ms": 60,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "deep-thud",
+      "intensity": 0.85,
+      "duration_ms": 150,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Impacts"
+    },
+    {
+      "id": "light-knock",
+      "intensity": 0.42,
+      "duration_ms": 65,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Impacts"
+    },
+    {
+      "id": "impact-decay",
+      "side": "both",
+      "category": "Impacts",
+      "steps": [
+        {
+          "intensity": 0.9,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.05,
+          "duration_ms": 30,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "soft-landing",
+      "side": "both",
+      "category": "Impacts",
+      "steps": [
+        {
+          "intensity": 0.15,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.3,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.06,
+          "duration_ms": 35,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "alert-double",
+      "intensity": 0.65,
+      "duration_ms": 90,
+      "pulses": 2,
+      "gap_ms": 100,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "urgent-triple",
+      "intensity": 0.8,
+      "duration_ms": 65,
+      "pulses": 3,
+      "gap_ms": 60,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "gentle-reminder",
+      "intensity": 0.25,
+      "duration_ms": 100,
+      "pulses": 2,
+      "gap_ms": 180,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "success-chime",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.2,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.55,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.75,
+          "duration_ms": 40,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "error-fall",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.7,
+          "duration_ms": 75,
+          "gap_ms": 55
+        },
+        {
+          "intensity": 0.45,
+          "duration_ms": 75,
+          "gap_ms": 55
+        },
+        {
+          "intensity": 0.2,
+          "duration_ms": 75,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "level-up",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.15,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.85,
+          "duration_ms": 45,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "power-up",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.08,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.48,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.62,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.78,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.95,
+          "duration_ms": 60,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "power-down",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.85,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.7,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.55,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.28,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.16,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.08,
+          "duration_ms": 55,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "soft-swell",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.06,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.22,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.48,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.22,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.06,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "breathing",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.08,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.14,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.38,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.5,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.38,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.14,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.08,
+          "duration_ms": 140,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "purring",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "fine-texture",
+      "intensity": 0.18,
+      "duration_ms": 15,
+      "pulses": 8,
+      "gap_ms": 20,
+      "side": "both",
+      "category": "Textures"
+    },
+    {
+      "id": "gravel",
+      "intensity": 0.42,
+      "duration_ms": 30,
+      "pulses": 6,
+      "gap_ms": 25,
+      "side": "both",
+      "category": "Textures"
+    },
+    {
+      "id": "rolling-rattle",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.2,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.5,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.3,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.45,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 25,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "heartbeat-soft",
+      "side": "both",
+      "category": "Rhythms",
+      "steps": [
+        {
+          "intensity": 0.28,
+          "duration_ms": 65,
+          "gap_ms": 50
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 50
+        },
+        {
+          "intensity": 0.42,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "slow-metronome",
+      "intensity": 0.3,
+      "duration_ms": 40,
+      "pulses": 4,
+      "gap_ms": 360,
+      "side": "both",
+      "category": "Rhythms"
+    },
+    {
+      "id": "fast-metronome",
+      "intensity": 0.3,
+      "duration_ms": 25,
+      "pulses": 6,
+      "gap_ms": 120,
+      "side": "both",
+      "category": "Rhythms"
+    }
+  ]
+}

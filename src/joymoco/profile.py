@@ -10,7 +10,11 @@ REQUIRED = {"profile_version", "name", "game", "calibration", "mappings", "gestu
 class ProfileService:
     @staticmethod
     def load(path: str | Path) -> dict:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        # utf-8-sig transparently strips a leading UTF-8 BOM if present (e.g. a profile hand-saved by
+        # Notepad or another Windows editor) and behaves identically to plain utf-8 otherwise — a bare
+        # "utf-8" decode leaves the BOM as a stray ﻿ character, which json.loads then rejects as an
+        # immediate decode error on the very first character.
+        data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
         missing = REQUIRED - data.keys()
         if missing:
             raise ValueError(f"Profile missing fields: {', '.join(sorted(missing))}")

@@ -1,0 +1,873 @@
+{
+  "profile_version": 1,
+  "name": "Generic Racing Rig",
+  "game": {
+    "name": "Generic Xbox racing controls",
+    "executable": null
+  },
+  "assignments": {
+    "left": "none",
+    "right": "none",
+    "left_leg": "none",
+    "right_leg": "none",
+    "controller": "none"
+  },
+  "rig": {
+    "enabled": true,
+    "axes": {
+      "left_x": {
+        "device": "joystick:Logitech G29 Driving Force Racing Wheel",
+        "axis": 0,
+        "min": -32768,
+        "center": 0,
+        "max": 32767,
+        "deadzone": 0.015,
+        "curve": 1.3,
+        "wheel_range_degrees": 450.0,
+        "max_angle_degrees": 45.0
+      },
+      "right_trigger": {
+        "device": "joystick:Thrustmaster Sim Pedals",
+        "axis": 0,
+        "released": -32768,
+        "pressed": 32767,
+        "deadzone": 0.02
+      },
+      "left_trigger": {
+        "device": "joystick:Thrustmaster Sim Pedals",
+        "axis": 2,
+        "released": -32768,
+        "pressed": 32767,
+        "deadzone": 0.02
+      },
+      "right_y": {
+        "device": "joystick:Thrustmaster Sim Pedals",
+        "axis": 1,
+        "released": -32768,
+        "pressed": 32767,
+        "deadzone": 0.02,
+        "pedal_to_stick": true,
+        "invert": false,
+        "label": "Clutch pedal"
+      }
+    },
+    "buttons": [
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 0,
+        "target": "a"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 1,
+        "target": "b"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 2,
+        "target": "x"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 3,
+        "target": "dpad_up"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 4,
+        "target": "dpad_down"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 5,
+        "target": "dpad_left"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 6,
+        "target": "dpad_right"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 8,
+        "target": "home"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 9,
+        "target": "ls"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 10,
+        "target": "rs"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 11,
+        "target": "start"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 12,
+        "target": "back"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 24,
+        "target": "lb",
+        "label": "Shifter button 25"
+      },
+      {
+        "device": "joystick:Evenracing 1.0.0",
+        "button": 27,
+        "target": "rb",
+        "label": "Shifter button 28"
+      }
+    ],
+    "ignored": {
+      "device": "joystick:Evenracing 1.0.0",
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "buttons": [
+        14,
+        16
+      ],
+      "reason": "Idle diagnostic: axes sat at -32768 and buttons 14/16 fired intermittently"
+    }
+  },
+  "calibration": {},
+  "filtering": {
+    "alpha": 0.42
+  },
+  "dead_zones": {
+    "sticks": 0.02,
+    "gyro_dps": 8.0
+  },
+  "layers": [
+    {
+      "id": "default",
+      "activation": "always"
+    }
+  ],
+  "mappings": [],
+  "gestures": [],
+  "macros": [],
+  "rumble": {
+    "enabled": true,
+    "scale": 0.5,
+    "game_generated": true,
+    "mapper_feedback": false
+  },
+  "rumble_effects": [
+    {
+      "id": "subtle-tick",
+      "intensity": 0.18,
+      "duration_ms": 25,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "soft-click",
+      "intensity": 0.28,
+      "duration_ms": 38,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "confirm-double",
+      "intensity": 0.38,
+      "duration_ms": 38,
+      "pulses": 2,
+      "gap_ms": 42,
+      "side": "both"
+    },
+    {
+      "id": "strong-thump",
+      "intensity": 0.78,
+      "duration_ms": 95,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "warning-buzz",
+      "intensity": 0.58,
+      "duration_ms": 55,
+      "pulses": 3,
+      "gap_ms": 35,
+      "side": "both"
+    },
+    {
+      "id": "heartbeat",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.48,
+          "duration_ms": 55,
+          "gap_ms": 65
+        },
+        {
+          "intensity": 0.72,
+          "duration_ms": 80
+        }
+      ]
+    },
+    {
+      "id": "success-ramp",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.22,
+          "duration_ms": 28,
+          "gap_ms": 30
+        },
+        {
+          "intensity": 0.42,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.68,
+          "duration_ms": 65
+        }
+      ]
+    },
+    {
+      "id": "ready-pulse",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.32,
+          "duration_ms": 45,
+          "gap_ms": 80
+        },
+        {
+          "intensity": 0.52,
+          "duration_ms": 65
+        }
+      ]
+    },
+    {
+      "id": "whisper-tick",
+      "intensity": 0.08,
+      "duration_ms": 15,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "feather-touch",
+      "intensity": 0.12,
+      "duration_ms": 30,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "dry-click",
+      "intensity": 0.4,
+      "duration_ms": 18,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "crisp-click",
+      "intensity": 0.55,
+      "duration_ms": 25,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "button-detent",
+      "intensity": 0.32,
+      "duration_ms": 55,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "soft-double-click",
+      "intensity": 0.2,
+      "duration_ms": 25,
+      "pulses": 2,
+      "gap_ms": 65,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "tiny-triple",
+      "intensity": 0.16,
+      "duration_ms": 20,
+      "pulses": 3,
+      "gap_ms": 45,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "menu-step",
+      "intensity": 0.22,
+      "duration_ms": 20,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "selection-lock",
+      "intensity": 0.48,
+      "duration_ms": 60,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "deep-thud",
+      "intensity": 0.85,
+      "duration_ms": 150,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Impacts"
+    },
+    {
+      "id": "light-knock",
+      "intensity": 0.42,
+      "duration_ms": 65,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Impacts"
+    },
+    {
+      "id": "impact-decay",
+      "side": "both",
+      "category": "Impacts",
+      "steps": [
+        {
+          "intensity": 0.9,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.05,
+          "duration_ms": 30,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "soft-landing",
+      "side": "both",
+      "category": "Impacts",
+      "steps": [
+        {
+          "intensity": 0.15,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.3,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.06,
+          "duration_ms": 35,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "alert-double",
+      "intensity": 0.65,
+      "duration_ms": 90,
+      "pulses": 2,
+      "gap_ms": 100,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "urgent-triple",
+      "intensity": 0.8,
+      "duration_ms": 65,
+      "pulses": 3,
+      "gap_ms": 60,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "gentle-reminder",
+      "intensity": 0.25,
+      "duration_ms": 100,
+      "pulses": 2,
+      "gap_ms": 180,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "success-chime",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.2,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.55,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.75,
+          "duration_ms": 40,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "error-fall",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.7,
+          "duration_ms": 75,
+          "gap_ms": 55
+        },
+        {
+          "intensity": 0.45,
+          "duration_ms": 75,
+          "gap_ms": 55
+        },
+        {
+          "intensity": 0.2,
+          "duration_ms": 75,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "level-up",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.15,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.85,
+          "duration_ms": 45,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "power-up",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.08,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.48,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.62,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.78,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.95,
+          "duration_ms": 60,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "power-down",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.85,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.7,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.55,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.28,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.16,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.08,
+          "duration_ms": 55,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "soft-swell",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.06,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.22,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.48,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.22,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.06,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "breathing",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.08,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.14,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.38,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.5,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.38,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.14,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.08,
+          "duration_ms": 140,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "purring",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "fine-texture",
+      "intensity": 0.18,
+      "duration_ms": 15,
+      "pulses": 8,
+      "gap_ms": 20,
+      "side": "both",
+      "category": "Textures"
+    },
+    {
+      "id": "gravel",
+      "intensity": 0.42,
+      "duration_ms": 30,
+      "pulses": 6,
+      "gap_ms": 25,
+      "side": "both",
+      "category": "Textures"
+    },
+    {
+      "id": "rolling-rattle",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.2,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.5,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.3,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.45,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 25,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "heartbeat-soft",
+      "side": "both",
+      "category": "Rhythms",
+      "steps": [
+        {
+          "intensity": 0.28,
+          "duration_ms": 65,
+          "gap_ms": 50
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 50
+        },
+        {
+          "intensity": 0.42,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "slow-metronome",
+      "intensity": 0.3,
+      "duration_ms": 40,
+      "pulses": 4,
+      "gap_ms": 360,
+      "side": "both",
+      "category": "Rhythms"
+    },
+    {
+      "id": "fast-metronome",
+      "intensity": 0.3,
+      "duration_ms": 25,
+      "pulses": 6,
+      "gap_ms": 120,
+      "side": "both",
+      "category": "Rhythms"
+    }
+  ]
+}

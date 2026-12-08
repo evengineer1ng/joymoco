@@ -9,6 +9,9 @@ class Hand(StrEnum):
     LEFT = "left"
     RIGHT = "right"
     PRIMARY = "primary"
+    LEFT_LEG = "left_leg"
+    RIGHT_LEG = "right_leg"
+    CONTROLLER = "controller"
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,6 +38,10 @@ class SensorSample:
     buttons: frozenset[str] = frozenset()
     stick_x: float = 0.0
     stick_y: float = 0.0
+    stick2_x: float = 0.0
+    stick2_y: float = 0.0
+    trigger_left: float = 0.0
+    trigger_right: float = 0.0
     gyro_dps: Vector3 = Vector3()
     acceleration_g: Vector3 = Vector3()
     orientation_deg: Vector3 = Vector3()

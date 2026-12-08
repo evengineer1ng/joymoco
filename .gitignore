@@ -11,3 +11,11 @@ hidhide-*.json
 hidhide-*.log
 hidhide-*.xml
 *.bak
+
+# Local-only: personal recordings, side projects, edit backups
+takes/
+anyffb/
+apollo-instances/
+nhllegacy.json
+*.before-*
+*.json.bak

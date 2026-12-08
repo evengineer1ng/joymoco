@@ -40,6 +40,8 @@ class SensorCalibrationService:
         return SensorSample(
             hand=sample.hand, timestamp_ns=sample.timestamp_ns, sequence=sample.sequence,
             buttons=sample.buttons, stick_x=sample.stick_x, stick_y=sample.stick_y,
+            stick2_x=sample.stick2_x, stick2_y=sample.stick2_y,
+            trigger_left=sample.trigger_left, trigger_right=sample.trigger_right,
             gyro_dps=sample.gyro_dps.minus(value.gyro_bias), acceleration_g=sample.acceleration_g,
             orientation_deg=sample.orientation_deg.minus(value.neutral_orientation),
             battery_percent=sample.battery_percent, connected=sample.connected,
@@ -60,6 +62,8 @@ class SensorFilterPipeline:
         filtered = SensorSample(
             hand=sample.hand, timestamp_ns=sample.timestamp_ns, sequence=sample.sequence,
             buttons=sample.buttons, stick_x=sample.stick_x, stick_y=sample.stick_y,
+            stick2_x=sample.stick2_x, stick2_y=sample.stick2_y,
+            trigger_left=sample.trigger_left, trigger_right=sample.trigger_right,
             gyro_dps=blend(sample.gyro_dps, previous.gyro_dps),
             acceleration_g=blend(sample.acceleration_g, previous.acceleration_g),
             orientation_deg=blend(sample.orientation_deg, previous.orientation_deg),

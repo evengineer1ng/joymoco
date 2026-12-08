@@ -8,15 +8,30 @@ try {
     $paths = foreach ($group in $catalog) {
         foreach ($device in $group.devices) {
             $instance = [string]$device.deviceInstancePath
-            if ($device.vendor -eq "Nintendo" -and $instance -match 'VID&0002057[eE]_PID&200[67]') {
+            $base = [string]$device.baseContainerDeviceInstancePath
+            $product = [string]$device.product
+            $vendor = [string]$device.vendor
+            # VHF/WinUHid pads (e.g. Switch2Connect's DS4s) report as "Microsoft HID VHF Driver" with no
+            # VID in the instance path; only the PnP hardware IDs carry the real VID_054C&PID_05C4.
+            $hardwareIds = (Get-PnpDeviceProperty -InstanceId $instance -KeyName 'DEVPKEY_Device_HardwareIds' -ErrorAction SilentlyContinue).Data -join ' '
+            $identity = "$instance $base $product $vendor $hardwareIds"
+            $isNintendoInput = $identity -match 'VID[_&]?(?:0002)?057[eE].*PID[_&]?(?:0002)?200[679]' -or
+                ($vendor -match 'Nintendo' -and $product -match 'Joy-Con|Pro Controller')
+            # Artemis/Apollo carries motion as a DS4-shaped ViGEm device. Hide that upstream pad from
+            # games while JoyMoCo (allow-listed separately) reads its IMU and emits the one Xbox pad the
+            # game should see. Never select Microsoft's 045E Xbox identity: that can be JoyMoCo output.
+            $isMotionDs4 = $identity -match 'VID[_&]?(?:0002)?054[cC].*PID[_&]?(?:0002)?(05[cC]4|09[cC][cC]|0[cC][eE]6)' -or
+                ($vendor -match 'Sony' -and $product -match 'Wireless Controller|DualShock|DualSense')
+            $isJoyMoCoOutput = $identity -match 'VID[_&]?(?:0002)?045[eE]' -or $product -match 'Xbox 360 Controller'
+            if (($isNintendoInput -or $isMotionDs4) -and -not $isJoyMoCoOutput) {
                 $instance
-                if ($device.baseContainerDeviceInstancePath) { [string]$device.baseContainerDeviceInstancePath }
+                if ($base) { $base }
             }
         }
     }
     $paths = @($paths | Sort-Object -Unique)
     if ($paths.Count -eq 0) {
-        "Waiting $(Get-Date -Format o): no active Joy-Con interfaces." |
+        "Waiting $(Get-Date -Format o): no active Nintendo or DS4 motion input interfaces." |
             Set-Content -Encoding utf8 (Join-Path $root "hidhide-sync.log")
         exit 0
     }
@@ -31,7 +46,7 @@ try {
         & $cli @arguments
         @("Updated $(Get-Date -Format o)", $newPaths) | Set-Content -Encoding utf8 (Join-Path $root "hidhide-sync.log")
     } else {
-        "Unchanged $(Get-Date -Format o): active Joy-Con interfaces are already hidden." |
+        "Unchanged $(Get-Date -Format o): active motion input interfaces are already hidden." |
             Set-Content -Encoding utf8 (Join-Path $root "hidhide-sync.log")
     }
 } catch {

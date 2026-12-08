@@ -1,0 +1,1363 @@
+{
+  "profile_version": 1,
+  "name": "beamnggolf",
+  "game": {
+    "name": "Any game",
+    "executable": null
+  },
+  "assignments": {
+    "left": "1.0",
+    "right": "auto",
+    "left_leg": "none",
+    "right_leg": "none",
+    "controller": "none"
+  },
+  "calibration": {
+    "left": {},
+    "right": {}
+  },
+  "filtering": {
+    "alpha": 0.42
+  },
+  "dead_zones": {
+    "sticks": 0.12,
+    "gyro_dps": 8
+  },
+  "pointer_mode": {
+    "enabled": false,
+    "bindings": {},
+    "axes": [
+      "z",
+      "y"
+    ],
+    "sensitivity_x": 20.0,
+    "sensitivity_y": 20.0,
+    "deadzone_deg": 0.75,
+    "smoothing": 0.25,
+    "max_velocity": 2200.0,
+    "response_curve": 1.0,
+    "invert_x": false,
+    "invert_y": false
+  },
+  "gyro_steering": {
+    "enabled": false,
+    "controller": "primary",
+    "toggle_button": "capture",
+    "hold_ms": 500,
+    "axis": "z",
+    "invert": false,
+    "full_lock_deg": 45.0,
+    "deadzone_deg": 3.0,
+    "response_curve": 1.35,
+    "smoothing": 0.25
+  },
+  "mappings": [
+    {
+      "id": "left-stick-passthrough",
+      "enabled": true,
+      "layer": "default",
+      "source": {
+        "type": "stick",
+        "controller": "left",
+        "stick": "left",
+        "rotation": "clockwise",
+        "deadzone": 0.1
+      },
+      "output": {
+        "control": "left_stick"
+      }
+    },
+    {
+      "id": "right-stick-passthrough",
+      "enabled": true,
+      "layer": "default",
+      "source": {
+        "type": "stick",
+        "controller": "right",
+        "stick": "left",
+        "rotation": "clockwise",
+        "deadzone": 0.1
+      },
+      "output": {
+        "control": "right_stick"
+      }
+    }
+  ],
+  "gestures": [
+    {
+      "id": "xbox-right_stick_up-recording-1794446504835",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_up-output",
+      "xbox_target": "right_stick_up",
+      "variant_name": "Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "both",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -322.87
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -417.35
+            }
+          ],
+          "timeout_ms": 7218
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_up-recording-1794446515968",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_up-output",
+      "xbox_target": "right_stick_up",
+      "variant_name": "Left + Right 2",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "both",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "press zr",
+          "conditions": [
+            {
+              "controller": "left",
+              "button_pressed": "zr"
+            }
+          ],
+          "timeout_ms": 1808
+        },
+        {
+          "name": "press zr",
+          "conditions": [
+            {
+              "controller": "left",
+              "button_pressed": "zr"
+            }
+          ],
+          "timeout_ms": 155
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -352.42
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -409.28
+            }
+          ],
+          "timeout_ms": 3814
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_up-recording-1794446526975",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_up-output",
+      "xbox_target": "right_stick_up",
+      "variant_name": "Left + Right 3",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "both",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "press zr",
+          "conditions": [
+            {
+              "controller": "left",
+              "button_pressed": "zr"
+            }
+          ],
+          "timeout_ms": 2792
+        },
+        {
+          "name": "press zr",
+          "conditions": [
+            {
+              "controller": "left",
+              "button_pressed": "zr"
+            }
+          ],
+          "timeout_ms": 398
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -337.59
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -385.62
+            }
+          ],
+          "timeout_ms": 6154
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_up-recording-1794446538287",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_up-output",
+      "xbox_target": "right_stick_up",
+      "variant_name": "Left + Right 4",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "both",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -347.09
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -472.31
+            }
+          ],
+          "timeout_ms": 5118
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_down-recording-1794446549953",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_down-output",
+      "xbox_target": "right_stick_down",
+      "variant_name": "Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "confirm-double",
+      "feedback_side": "left+right",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -275.4
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -371.28
+            }
+          ],
+          "timeout_ms": 4088
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_down-recording-1794446560668",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_down-output",
+      "xbox_target": "right_stick_down",
+      "variant_name": "Left + Right 2",
+      "capture_motion": true,
+      "feedback_effect": "confirm-double",
+      "feedback_side": "left+right",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -347.76
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -332.47
+            }
+          ],
+          "timeout_ms": 4364
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_down-recording-1794446572006",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_down-output",
+      "xbox_target": "right_stick_down",
+      "variant_name": "Left + Right 3",
+      "capture_motion": true,
+      "feedback_effect": "confirm-double",
+      "feedback_side": "left+right",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -321.43
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -279.8
+            }
+          ],
+          "timeout_ms": 3404
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_left-recording-1794446583239",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_left-output",
+      "xbox_target": "right_stick_left",
+      "variant_name": "Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "left",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 32.6
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -53.63
+            }
+          ],
+          "timeout_ms": 3480
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_left-recording-1794446594751",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_left-output",
+      "xbox_target": "right_stick_left",
+      "variant_name": "Left + Right 2",
+      "capture_motion": true,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "left",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "y",
+              "max": -55.32
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -77.86
+            }
+          ],
+          "timeout_ms": 4258
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_left-recording-1794446606532",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_left-output",
+      "xbox_target": "right_stick_left",
+      "variant_name": "Left + Right 3",
+      "capture_motion": true,
+      "feedback_effect": "subtle-tick",
+      "feedback_side": "left",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "x",
+              "min": 36.25
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -55.85
+            }
+          ],
+          "timeout_ms": 6158
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_right-recording-1794446619097",
+      "type": "staged",
+      "enabled": true,
+      "cooldown_ms": 250,
+      "macro": "xbox-right_stick_right-output",
+      "xbox_target": "right_stick_right",
+      "variant_name": "Left + Right",
+      "capture_motion": true,
+      "feedback_effect": "soft-click",
+      "feedback_side": "right",
+      "stages": [
+        {
+          "name": "press zl",
+          "conditions": [
+            {
+              "controller": "right",
+              "button_pressed": "zl"
+            }
+          ]
+        },
+        {
+          "name": "recorded motion",
+          "conditions": [
+            {
+              "controller": "left",
+              "field": "gyro_dps",
+              "axis": "z",
+              "max": -66.94
+            },
+            {
+              "controller": "right",
+              "field": "gyro_dps",
+              "axis": "x",
+              "max": -75.02,
+              "buttons_held": [
+                "zl"
+              ]
+            }
+          ],
+          "timeout_ms": 5168
+        }
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "id": "xbox-right_stick_up-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_down-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": -1
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_left-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": -1,
+          "y": 0
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    },
+    {
+      "id": "xbox-right_stick_right-output",
+      "steps": [
+        {
+          "type": "right_stick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "type": "right_stick",
+          "x": 0,
+          "y": 0,
+          "delay_ms": 100
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "default",
+      "activation": "always"
+    }
+  ],
+  "rumble": {
+    "enabled": true,
+    "scale": 0.7,
+    "game_generated": true,
+    "mapper_feedback": true
+  },
+  "rumble_effects": [
+    {
+      "id": "subtle-tick",
+      "intensity": 0.18,
+      "duration_ms": 25,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "soft-click",
+      "intensity": 0.28,
+      "duration_ms": 38,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "confirm-double",
+      "intensity": 0.38,
+      "duration_ms": 38,
+      "pulses": 2,
+      "gap_ms": 42,
+      "side": "both"
+    },
+    {
+      "id": "strong-thump",
+      "intensity": 0.78,
+      "duration_ms": 95,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both"
+    },
+    {
+      "id": "warning-buzz",
+      "intensity": 0.58,
+      "duration_ms": 55,
+      "pulses": 3,
+      "gap_ms": 35,
+      "side": "both"
+    },
+    {
+      "id": "heartbeat",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.48,
+          "duration_ms": 55,
+          "gap_ms": 65
+        },
+        {
+          "intensity": 0.72,
+          "duration_ms": 80
+        }
+      ]
+    },
+    {
+      "id": "success-ramp",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.22,
+          "duration_ms": 28,
+          "gap_ms": 30
+        },
+        {
+          "intensity": 0.42,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.68,
+          "duration_ms": 65
+        }
+      ]
+    },
+    {
+      "id": "ready-pulse",
+      "side": "both",
+      "steps": [
+        {
+          "intensity": 0.32,
+          "duration_ms": 45,
+          "gap_ms": 80
+        },
+        {
+          "intensity": 0.52,
+          "duration_ms": 65
+        }
+      ]
+    },
+    {
+      "id": "whisper-tick",
+      "intensity": 0.08,
+      "duration_ms": 15,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "feather-touch",
+      "intensity": 0.12,
+      "duration_ms": 30,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "dry-click",
+      "intensity": 0.4,
+      "duration_ms": 18,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "crisp-click",
+      "intensity": 0.55,
+      "duration_ms": 25,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "button-detent",
+      "intensity": 0.32,
+      "duration_ms": 55,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "soft-double-click",
+      "intensity": 0.2,
+      "duration_ms": 25,
+      "pulses": 2,
+      "gap_ms": 65,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "tiny-triple",
+      "intensity": 0.16,
+      "duration_ms": 20,
+      "pulses": 3,
+      "gap_ms": 45,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "menu-step",
+      "intensity": 0.22,
+      "duration_ms": 20,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "selection-lock",
+      "intensity": 0.48,
+      "duration_ms": 60,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Clicks"
+    },
+    {
+      "id": "deep-thud",
+      "intensity": 0.85,
+      "duration_ms": 150,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Impacts"
+    },
+    {
+      "id": "light-knock",
+      "intensity": 0.42,
+      "duration_ms": 65,
+      "pulses": 1,
+      "gap_ms": 0,
+      "side": "both",
+      "category": "Impacts"
+    },
+    {
+      "id": "impact-decay",
+      "side": "both",
+      "category": "Impacts",
+      "steps": [
+        {
+          "intensity": 0.9,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 30,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.05,
+          "duration_ms": 30,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "soft-landing",
+      "side": "both",
+      "category": "Impacts",
+      "steps": [
+        {
+          "intensity": 0.15,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.3,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 35,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.06,
+          "duration_ms": 35,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "alert-double",
+      "intensity": 0.65,
+      "duration_ms": 90,
+      "pulses": 2,
+      "gap_ms": 100,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "urgent-triple",
+      "intensity": 0.8,
+      "duration_ms": 65,
+      "pulses": 3,
+      "gap_ms": 60,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "gentle-reminder",
+      "intensity": 0.25,
+      "duration_ms": 100,
+      "pulses": 2,
+      "gap_ms": 180,
+      "side": "both",
+      "category": "Alerts"
+    },
+    {
+      "id": "success-chime",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.2,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.55,
+          "duration_ms": 40,
+          "gap_ms": 35
+        },
+        {
+          "intensity": 0.75,
+          "duration_ms": 40,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "error-fall",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.7,
+          "duration_ms": 75,
+          "gap_ms": 55
+        },
+        {
+          "intensity": 0.45,
+          "duration_ms": 75,
+          "gap_ms": 55
+        },
+        {
+          "intensity": 0.2,
+          "duration_ms": 75,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "level-up",
+      "side": "both",
+      "category": "Feedback",
+      "steps": [
+        {
+          "intensity": 0.15,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 45,
+          "gap_ms": 20
+        },
+        {
+          "intensity": 0.85,
+          "duration_ms": 45,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "power-up",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.08,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.48,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.62,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.78,
+          "duration_ms": 60,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.95,
+          "duration_ms": 60,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "power-down",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.85,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.7,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.55,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.4,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.28,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.16,
+          "duration_ms": 55,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.08,
+          "duration_ms": 55,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "soft-swell",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.06,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.22,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.48,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.35,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.22,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.06,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "breathing",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.08,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.14,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.38,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.5,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.38,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.24,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.14,
+          "duration_ms": 140,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.08,
+          "duration_ms": 140,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "purring",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.18,
+          "duration_ms": 65,
+          "gap_ms": 0
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "fine-texture",
+      "intensity": 0.18,
+      "duration_ms": 15,
+      "pulses": 8,
+      "gap_ms": 20,
+      "side": "both",
+      "category": "Textures"
+    },
+    {
+      "id": "gravel",
+      "intensity": 0.42,
+      "duration_ms": 30,
+      "pulses": 6,
+      "gap_ms": 25,
+      "side": "both",
+      "category": "Textures"
+    },
+    {
+      "id": "rolling-rattle",
+      "side": "both",
+      "category": "Textures",
+      "steps": [
+        {
+          "intensity": 0.2,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.5,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.25,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.6,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.3,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.45,
+          "duration_ms": 25,
+          "gap_ms": 15
+        },
+        {
+          "intensity": 0.15,
+          "duration_ms": 25,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "heartbeat-soft",
+      "side": "both",
+      "category": "Rhythms",
+      "steps": [
+        {
+          "intensity": 0.28,
+          "duration_ms": 65,
+          "gap_ms": 50
+        },
+        {
+          "intensity": 0.12,
+          "duration_ms": 65,
+          "gap_ms": 50
+        },
+        {
+          "intensity": 0.42,
+          "duration_ms": 65,
+          "gap_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "slow-metronome",
+      "intensity": 0.3,
+      "duration_ms": 40,
+      "pulses": 4,
+      "gap_ms": 360,
+      "side": "both",
+      "category": "Rhythms"
+    },
+    {
+      "id": "fast-metronome",
+      "intensity": 0.3,
+      "duration_ms": 25,
+      "pulses": 6,
+      "gap_ms": 120,
+      "side": "both",
+      "category": "Rhythms"
+    }
+  ]
+}
